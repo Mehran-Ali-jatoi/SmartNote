@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Up - Notes App</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    .main {
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #f5f5f5;
+    }
+
+    form {
+      width: 25%;
+      min-width: 300px;
+      background: #e0e0e0;
+      padding: 40px 30px;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      border: 1px solid #d3d3d3;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 30px;
+      color: #ff8c00;
+      font-size: 28px;
+    }
+
+    .input-group {
+      margin-bottom: 20px;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px 15px;
+      border: 2px solid #d3d3d3;
+      border-radius: 5px;
+      font-size: 16px;
+      outline: none;
+      background: #fff;
+      transition: border-color 0.3s;
+    }
+
+    input:focus {
+      border-color: #ff8c00;
+    }
+
+    input::placeholder {
+      color: #a9a9a9;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background: #ff8c00;
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+      margin-top: 10px;
+    }
+
+    button:hover {
+      background: #e67e00;
+    }
+
+    .login-link {
+      text-align: center;
+      margin-top: 15px;
+    }
+
+    .login-link a {
+      color: #ff8c00;
+      text-decoration: none;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="main">
+    <form action="/home" method="POST">
+      <h2>Sign Up</h2>
+
+
+      <% if (typeof error !=='undefined' && error) { %>
+        <div style="color:red;text-align:center;margin-bottom:15px;">
+          <%= error %>
+        </div>
+        <% } %>
+          <div class="input-group">
+            <input type="text"  name="username" placeholder="Username" required>
+          </div>
+          <div class="input-group">
+            <input type="email" name="email" placeholder="Email" required>
+          </div>
+          <div class="input-group">
+            <input type="password" name="password" placeholder="Password" required>
+          </div>
+          <button type="submit">Sign Up</button>
+          <div class="login-link">
+            Already have an account? <a href="/login">Login</a>
+          </div>
+    </form>
+  </div>
+</body>
+
+</html>
